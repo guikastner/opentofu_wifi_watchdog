@@ -18,7 +18,7 @@ variable "check_hosts" {
 variable "schedule" {
   description = "Frequência da verificação (expressão cron de 5 campos)."
   type        = string
-  default     = "* * * * *"
+  default     = "*/5 * * * *"
 
   validation {
     condition     = length(split(" ", trimspace(var.schedule))) == 5
@@ -35,7 +35,7 @@ variable "reconnect_after" {
 variable "radio_after" {
   description = "Falhas seguidas até desligar e ligar o rádio Wi-Fi."
   type        = number
-  default     = 4
+  default     = 3
 
   validation {
     condition     = var.radio_after > var.reconnect_after
@@ -46,7 +46,7 @@ variable "radio_after" {
 variable "radio_every" {
   description = "Depois de radio_after, repete o ciclo do rádio a cada N falhas."
   type        = number
-  default     = 10
+  default     = 6
 }
 
 variable "unlimited_autoconnect_retries" {

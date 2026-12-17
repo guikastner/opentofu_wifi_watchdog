@@ -8,14 +8,14 @@ com um reboot ~6 h depois. Nesse tempo todos os túneis Cloudflare ficaram fora
 
 ## O que faz
 
-A cada minuto, `scripts/wifi_watchdog.sh` pinga o gateway, o `1.1.1.1` e o `8.8.8.8`
+A cada 5 minutos (`schedule`), `scripts/wifi_watchdog.sh` pinga o gateway, o `1.1.1.1` e o `8.8.8.8`
 pela interface Wi-Fi (basta um responder). Se nenhum responder:
 
 | Falhas seguidas | Ação |
 |---|---|
-| 2 (`reconnect_after`) | `nmcli dev disconnect` + `nmcli con up` |
-| 4 (`radio_after`) | desliga e liga o rádio Wi-Fi e reconecta |
-| a cada 10 depois (`radio_every`) | repete o ciclo do rádio |
+| 2 (`reconnect_after`, ~10 min) | `nmcli dev disconnect` + `nmcli con up` |
+| 3 (`radio_after`, ~15 min) | desliga e liga o rádio Wi-Fi e reconecta |
+| a cada 6 depois (`radio_every`, ~30 min) | repete o ciclo do rádio |
 
 Quando a rede volta, registra quanto tempo ficou fora. O log só recebe linhas em
 caso de falha ou recuperação: `/DATA/AppData/wifi-watchdog/watchdog.log`.

@@ -3,8 +3,8 @@ wifi_connection = "Nome da rede Wi-Fi"   # nmcli con show
 # Opcionais (valores padrão):
 # wifi_interface  = "wlan0"
 # check_hosts     = []            # vazio = gateway + 1.1.1.1 + 8.8.8.8
-# schedule        = "* * * * *"
-# reconnect_after = 2             # min sem rede até reconectar
-# radio_after     = 4             # min sem rede até reiniciar o rádio
-# radio_every     = 10            # repete o rádio a cada N min depois disso
+# schedule        = "*/5 * * * *"
+# reconnect_after = 2             # verificações sem rede até reconectar (~10 min)
+# radio_after     = 3             # verificações sem rede até reiniciar o rádio (~15 min)
+# radio_every     = 6             # depois disso, repete o rádio a cada N verificações (~30 min)
 # data_dir        = "/DATA/AppData/wifi-watchdog"
