@@ -1,0 +1,20 @@
+# OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+*.tfplan
+crash.log
+crash.*.log
+.terraformrc
+terraform.rc
+
+# Variáveis locais (podem ter segredos) - só o .example vai para o git
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# Runners gerados (contêm o env dos jobs)
+build/
+
+.env
