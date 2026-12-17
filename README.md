@@ -48,8 +48,7 @@ Rodando várias vezes seguidas, mostra as ações que seriam executadas em cada 
 
 ## Diagramas
 
-Renderizados pelo [Kroki](https://kroki.io) a partir de arquivos **Excalidraw** em
-`docs/diagrams/` (também abrem em [excalidraw.com](https://excalidraw.com)).
+Renderizados pelo [Kroki](https://kroki.io); as fontes ficam em `docs/diagrams/`.
 Para alterar, edite o `build.py`, rode o comando abaixo e cole as URLs novas aqui:
 
     python3 docs/diagrams/build.py
